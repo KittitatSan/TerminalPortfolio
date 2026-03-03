@@ -335,7 +335,7 @@ function getNextActions(command, context = {}) {
 }
 
 function renderTextWithLinks(text, isLight) {
-  const urlPattern = /(https?:\/\/[^\s]+)/g;
+  const urlPattern = /(https?:\/\/[^\s]+|\/[^\s]+\.pdf)/gi;
   const lines = text.split("\n");
 
   return lines.map((line, lineIndex) => {
@@ -343,8 +343,9 @@ function renderTextWithLinks(text, isLight) {
     return (
       <span key={`${line}-${lineIndex}`}>
         {parts.map((part, partIndex) => {
-          const isUrl = /^https?:\/\//.test(part);
-          if (!isUrl) return <span key={`${part}-${partIndex}`}>{part}</span>;
+          const isUrl = /^https?:\/\//i.test(part);
+          const isPdfPath = /^\/[^\s]+\.pdf$/i.test(part);
+          if (!isUrl && !isPdfPath) return <span key={`${part}-${partIndex}`}>{part}</span>;
           return (
             <a
               key={`${part}-${partIndex}`}
